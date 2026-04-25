@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>📋 Task Manager</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- AUTH -->
+<div id="auth-page">
+  <div class="auth-box">
+    <div class="logo">📋</div>
+    <h1>Task Manager</h1>
+    <p class="subtitle">Kelola tugas Anda dengan mudah</p>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('login')">Masuk</button>
+      <button class="tab" onclick="switchTab('register')">Daftar</button>
+    </div>
+
+    <form id="login-form" onsubmit="doLogin(event)">
+      <input type="email" id="l-email" placeholder="Email" required/>
+      <input type="password" id="l-pass" placeholder="Password" required/>
+      <button class="btn primary full" type="submit">Masuk</button>
+      <p class="hint">Demo: user@task.com / user123</p>
+    </form>
+
+    <form id="register-form" style="display:none" onsubmit="doRegister(event)">
+      <input type="text" id="r-name" placeholder="Nama Lengkap" required/>
+      <input type="email" id="r-email" placeholder="Email" required/>
+      <input type="password" id="r-pass" placeholder="Password (min 6 karakter)" required/>
+      <button class="btn primary full" type="submit">Daftar</button>
+    </form>
+
+    <div id="auth-msg"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app-page" style="display:none">
+  <nav>
+    <div class="nav-brand">📋 Task Manager</div>
+    <div class="nav-right">
+      <span id="user-name"></span>
+      <button class="btn sm" onclick="logout()">Keluar</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="header">
+      <h2>Tugas Saya</h2>
+      <button class="btn primary" onclick="openTaskModal()">+ Buat Tugas</button>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterTasks('all')">Semua</button>
+      <button class="filter-btn" onclick="filterTasks('todo')">📝 To Do</button>
+      <button class="filter-btn" onclick="filterTasks('in_progress')">⏳ In Progress</button>
+      <button class="filter-btn" onclick="filterTasks('done')">✅ Done</button>
+    </div>
+
+    <div id="tasks-list"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="task-modal" class="modal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modal-title">Buat Tugas Baru</h3>
+      <button class="close" onclick="closeModal()">✕</button>
+    </div>
+    <form onsubmit="submitTask(event)">
+      <input type="text" id="t-title" placeholder="Judul tugas" required/>
+      <textarea id="t-desc" placeholder="Deskripsi (opsional)" rows="3"></textarea>
+      <select id="t-priority">
+        <option value="low">🟢 Low Priority</option>
+        <option value="medium" selected>🟡 Medium Priority</option>
+        <option value="high">🔴 High Priority</option>
+      </select>
+      <input type="date" id="t-due"/>
+      <input type="hidden" id="t-id"/>
+      <button class="btn primary full" type="submit">Simpan</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
